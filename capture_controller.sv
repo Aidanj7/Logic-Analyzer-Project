@@ -8,7 +8,7 @@ module capture_controller(
     output logic done
 );
 
-    typedef enum logic[1:0](
+    typedef enum logic[1:0](    
         IDLE,
         CAPTURE,
         DONE
