@@ -7,7 +7,7 @@ module capture_controller(
     output logic capturing,
     output logic done
 );
-
+    //State Decleration
     typedef enum logic[1:0](    
         IDLE,
         CAPTURE,
@@ -15,6 +15,7 @@ module capture_controller(
     ) state_t;
     state_t state, next_state;
 
+    //Clock behavior
     always_ff @(posedge clk) begin
         if(reset)
             state <= IDLE;
@@ -22,6 +23,7 @@ module capture_controller(
             state <= next_state;
     end
 
+    //State behavior
     always_comb begin
         next_state = state;
         case(state)

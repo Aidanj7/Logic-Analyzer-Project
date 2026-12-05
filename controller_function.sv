@@ -4,8 +4,10 @@ module capture_controller(
     input logic capturing,
     input logic [7:0] channels
 );
-    logic [7:0] buffer [0:15];
-    logic [3:0] write_index;
+
+//Declare 8 index buffer w/ 16 indices each. (8 Channels, 16 Samples)
+logic [7:0] buffer [0:15];
+logic [3:0] write_index;
 
 always_ff @(posedge clk) begin
     if(reset || !capturing) begin

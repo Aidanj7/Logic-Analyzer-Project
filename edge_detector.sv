@@ -4,7 +4,8 @@ module detection(
 );
     logic prev;
 
-    always_Ff @(posedge clk) begin
+    //Simple edge detection, wait for high input only after low input.
+    always_ff @(posedge clk) begin
         if(reset)
             prev <= 1'b0;
         else if(trigger_in)
