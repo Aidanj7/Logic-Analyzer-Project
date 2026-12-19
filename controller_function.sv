@@ -1,4 +1,4 @@
-module capture_controller(
+module controller_function(
     input logic clk,
     input logic reset,
     input logic capturing,
@@ -11,12 +11,22 @@ logic [3:0] write_index;
 
 always_ff @(posedge clk) begin
     if(reset || !capturing) begin
-        write_index <= 4'd0
+        write_index <= 4'd0;
     end
+
+    else if(buffer_full && capturing) begin
+        
+        write_index <= 4'd0;
+        buffer_full <= 1'b1;
+    end
+
     else begin
         buffer[write_index] <= channels;
         if(write_index != 4'd15)
             write_index <= write_index + 4'd1;
+        else
+            buffer_full = 1'b1;
+        
     end    
 end
 

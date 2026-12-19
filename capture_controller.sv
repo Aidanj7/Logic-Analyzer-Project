@@ -33,7 +33,7 @@ module capture_controller(
             end
             CAPTURE: begin
                 if(buffer_full)
-                    newState = DONE;
+                    new_state = DONE;
             end
             DONE: begin
                 if(rearm)
