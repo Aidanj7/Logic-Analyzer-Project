@@ -11,9 +11,8 @@ module tb_logic_analyzer_top;
     always #5 clk = ~clk;
 
     logic_analyzer_top dut (
-        .clk(clk)
-        .trigger_in(trigger_in)
-        .reset(reset)
+        .clk(clk),
+        .reset(reset),
         .channels(channels),
         .channel_sel(channel_sel),
         .rearm(rearm),
@@ -22,17 +21,17 @@ module tb_logic_analyzer_top;
 
     initial begin
         reset = 1'b1;
-        ream = 1'b0;
+        rearm = 1'b0;
         channels = '0;
-        channels_sel = 3'd3;
+        channel_sel = 3'd3;
 
         @(negedge clk);
         reset = 1'b0;
-        channels[0] = 1'b1
+        channels[0] = 1'b1;
 
         @(negedge clk);
         if(dut.capturing !== 1'b0)
             $fatal(1, "Channel 0 triggered capture while channel 3 was selected");
-        $finish
+        $finish;
     end
 endmodule

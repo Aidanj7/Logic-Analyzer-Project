@@ -3,6 +3,7 @@ module controller_function(
     input logic reset,
     input logic capturing,
     input logic [7:0] channels
+    output logic buffer_full
 );
 
 //Declare 8 index buffer w/ 16 indices each. (8 Channels, 16 Samples)
