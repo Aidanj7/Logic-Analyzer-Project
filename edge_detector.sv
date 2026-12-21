@@ -8,7 +8,7 @@ module detection(
     always_ff @(posedge clk) begin
         if(reset)
             prev <= 1'b0;
-        else if(trigger_in)
+        else
             prev <= trigger_in;
     end 
     assign rise = trigger_in & ~prev;    

@@ -2,7 +2,7 @@ module controller_function(
     input logic clk,
     input logic reset,
     input logic capturing,
-    input logic [7:0] channels
+    input logic [7:0] channels,
     output logic buffer_full
 );
 
@@ -11,24 +11,23 @@ logic [7:0] buffer [0:15];
 logic [3:0] write_index;
 
 always_ff @(posedge clk) begin
+//Reset or not capturing resets write index and buffer full flag
     if(reset || !capturing) begin
         write_index <= 4'd0;
+        buffer_full <= 1'b0;
     end
 
-    else if(buffer_full && capturing) begin
-        
-        write_index <= 4'd0;
-        buffer_full <= 1'b1;
-    end
-
-    else begin
+/*While the buffer isnt full, read every channel into current sample index (out of 16),
+then increment index until 16th sample*/
+//Channels will hold every current logic reading, currently 8 channels, 8 bits represent 1 bit per channel.
+    else if(!buffer_full) begin
         buffer[write_index] <= channels;
-        if(write_index != 4'd15)
-            write_index <= write_index + 4'd1;
+
+        if(write_index == 4'd15)
+            buffer_full <= 1'b1;   
         else
-            buffer_full = 1'b1;
-        
-    end    
+            write_index <= write_index + 4'd1;  
+    end      
 end
 
 endmodule
