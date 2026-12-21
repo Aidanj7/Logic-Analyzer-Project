@@ -8,11 +8,11 @@ module capture_controller(
     output logic done
 );
     //State Decleration
-    typedef enum logic[1:0](    
+    typedef enum logic[1:0]{
         IDLE,
         CAPTURE,
         DONE
-    ) state_t;
+    } state_t;
     state_t state, next_state;
 
     //Clock behavior

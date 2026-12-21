@@ -18,7 +18,7 @@ detection edge_detector(    //edge_detector.sv
     .reset(reset),
     .trigger_in(trigger_in),
     .rise(rise)
-)
+);
 
 trigger_select selector (   //trigger_select.sv
     .channels(channels),

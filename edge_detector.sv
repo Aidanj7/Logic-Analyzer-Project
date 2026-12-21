@@ -4,7 +4,7 @@ module detection(
 );
     logic prev;
 
-    //Simple edge detection, wait for high input only after low input.
+    //Simple edge detection, wait for high input from trigger_in and sets high only after prev low input.
     always_ff @(posedge clk) begin
         if(reset)
             prev <= 1'b0;
@@ -12,4 +12,5 @@ module detection(
             prev <= trigger_in;
     end 
     assign rise = trigger_in & ~prev;    
+    //Rise triggers the capture functions in controller_functions.sv
 endmodule

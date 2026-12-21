@@ -32,6 +32,14 @@ module tb_logic_analyzer_top;
         @(negedge clk);
         if(dut.capturing !== 1'b0)
             $fatal(1, "Channel 0 triggered capture while channel 3 was selected");
+        
+        channels[3] = 1'b1;
+        @(negedge clk);
+
+        if (dut.capturing !== 1'b1)
+            $fatal(1, "Channel 3 failed to start capture");
+
+$display("PASS: Channel 0 was ignored and channel 3 started capture.");
         $finish;
     end
 endmodule
